@@ -110,6 +110,26 @@
         opacity: 0;
       }
     }
+
+    #soundBtn {
+      position: absolute;
+      bottom: 10%;
+      right: 10%;
+      background-color: #ff69b4;
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.2em;
+      padding: 10px 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+      z-index: 5;
+    }
+
+    #soundBtn:hover {
+      background-color: #d63384;
+    }
   </style>
 </head>
 
@@ -122,9 +142,12 @@
     <div class="slide"><img src="5.jpg" alt=""></div>
   </div>
 
+  <!-- Video -->
   <div class="video-container">
-    <video src="7138520292573.mp4" autoplay muted loop></video>
+    <video id="loveVideo" src="7138520292573.mp4" autoplay muted loop playsinline></video>
+    <button id="soundBtn">🔊 Bật tiếng</button>
   </div>
+
 
   <div class="message" id="message"></div>
 
@@ -176,6 +199,15 @@
       setTimeout(() => el.remove(), 8000);
     }
     setInterval(createFalling, 400);
+    const loveVideo = document.getElementById('loveVideo');
+    const soundBtn = document.getElementById('soundBtn');
+
+    soundBtn.addEventListener('click', () => {
+      loveVideo.muted = false;
+      loveVideo.play();
+      soundBtn.style.display = 'none';
+    });
+
   </script>
 </body>
 
